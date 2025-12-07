@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+.DS_Store
+spreadsheet-automation.json
+.env
+*.pyc
+
