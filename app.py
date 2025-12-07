@@ -26,8 +26,13 @@ def load_data():
         # 인증 범위 설정
         scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
         
-        # 인증 정보 로드
-        creds = ServiceAccountCredentials.from_json_keyfile_name(json_key_file, scope)
+        # 인증 정보 로드 (Streamlit Cloud Secrets 우선 확인)
+        if "gcp_service_account" in st.secrets:
+            creds = ServiceAccountCredentials.from_json_keyfile_dict(dict(st.secrets["gcp_service_account"]), scope)
+        else:
+            # 로컬 파일 사용
+            creds = ServiceAccountCredentials.from_json_keyfile_name(json_key_file, scope)
+            
         client = gspread.authorize(creds)
         
         # 시트 열기 (ID로 접근)
